@@ -1,0 +1,14 @@
+[package]
+name = "actup_api"
+version = "0.0.0"
+description = "API for upgrading GitHub Actions"
+authors = { workspace = true }
+edition = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+
+[dependencies]
+http = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,135 @@
+{
+  "data": {
+    "_616374696f6e73_636865636b6f7574_": {
+      "latestRelease": {
+        "tagCommit": {
+          "oid": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        "tagName": "v7.0.1"
+      },
+      "refs": {
+        "edges": [
+          {
+            "node": {
+              "name": "v7.0.1",
+              "target": {
+                "oid": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+              }
+            }
+          },
+          {
+            "node": {
+              "name": "v7",
+              "target": {
+                "oid": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+              }
+            }
+          },
+          {
+            "node": {
+              "name": "v6.1.0",
+              "target": {
+                "oid": "d23441a48e516b6c34aea4fa41551a30e30af803"
+              }
+            }
+          },
+          {
+            "node": {
+              "name": "v6",
+              "target": {
+                "oid": "d23441a48e516b6c34aea4fa41551a30e30af803"
+              }
+            }
+          },
+          {
+            "node": {
+              "name": "v5.1.0",
+              "target": {
+                "oid": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+              }
+            }
+          },
+          {
+            "node": {
+              "name": "v5",
+              "target": {
+                "oid": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+              }
+            }
+          },
+          {
+            "node": {
+              "name": "v4.4.0",
+              "target": {
+                "oid": "11d5960a326750d5838078e36cf38b85af677262"
+              }
+            }
+          },
+          {
+            "node": {
+              "name": "v4",
+              "target": {
+                "oid": "11d5960a326750d5838078e36cf38b85af677262"
+              }
+            }
+          },
+          {
+            "node": {
+              "name": "v3.7.0",
+              "target": {
+                "oid": "a37ce9120846195fa4ece8f58b268e6043cb2f26"
+              }
+            }
+          },
+          {
+            "node": {
+              "name": "v3",
+              "target": {
+                "oid": "a37ce9120846195fa4ece8f58b268e6043cb2f26"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "_616374696f6e73_636865636b6f7574__7633": {
+      "object": {
+        "__typename": "Commit",
+        "oid": "a37ce9120846195fa4ece8f58b268e6043cb2f26"
+      },
+      "ref": {
+        "name": "v3"
+      }
+    },
+    "_616374696f6e73_626c6168_": null,
+    "_616374696f6e73_626c6168__7633": null
+  },
+  "errors": [
+    {
+      "type": "NOT_FOUND",
+      "path": [
+        "_616374696f6e73_626c6168_"
+      ],
+      "locations": [
+        {
+          "line": 38,
+          "column": 1
+        }
+      ],
+      "message": "Could not resolve to a Repository with the name 'actions/blah'."
+    },
+    {
+      "type": "NOT_FOUND",
+      "path": [
+        "_616374696f6e73_626c6168__7633"
+      ],
+      "locations": [
+        {
+          "line": 62,
+          "column": 1
+        }
+      ],
+      "message": "Could not resolve to a Repository with the name 'actions/blah'."
+    }
+  ]
+}
