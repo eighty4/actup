@@ -8,7 +8,7 @@ authors = ["Adam McKee <adam.be.g84d@gmail.com>"]
 edition = "2024"
 license = "BSD-2-Clause"
 repository = "https://github.com/eighty4/actup"
-homepage = "https://github.com/eighty4/actup"
+homepage = "https://eighty4.tech"
 
 [workspace.dependencies]
 http = { version = "1.5.0" }
