@@ -111,7 +111,7 @@ jobs:
         run: |
           VERSION=$(awk -F ' = ' '$1 ~ /version/ { gsub(/[\"]/, "", $2); printf("%s",$2) }' actup/Cargo.toml)
           test -n "$VERSION"
-          echo "tag_name=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "cli_tag_name=actup-v$VERSION" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
     outputs:
       tag_name: ${{ steps.semver.outputs.tag_name }}
@@ -128,5 +128,5 @@ jobs:
       dry-run-clean: ${{ inputs.dry-run-clean }}
       latest: ${{ inputs.latest }}
       prerelease: ${{ contains(fromJSON('["alpha", "beta", "rc"]'), inputs.semver-bump) }}
-      tag: ${{ needs.publish-cargo-crate.outputs.tag_name }}
+      tag: ${{ needs.publish-cargo-crate.outputs.cli_tag_name }}
       version: ${{ needs.publish-cargo-crate.outputs.version }}
