@@ -1,0 +1,5 @@
+# config for https://github.com/crate-ci/cargo-release
+# reference: https://github.com/crate-ci/cargo-release/blob/main/docs/reference.md
+
+tag-message = "release {{tag_name}}"
+tag-name = "{{crate_name}}-v{{version}}"
