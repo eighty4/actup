@@ -2,6 +2,8 @@
 name = "actup"
 version = "0.0.1-alpha.3"
 description = "CLI for upgrading GitHub Actions"
+keywords = ["cli", "cicd", "github-actions", "devops", "automation"]
+categories = ["command-line-utilities", "config"]
 authors = { workspace = true }
 edition = { workspace = true }
 homepage = { workspace = true }

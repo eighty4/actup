@@ -2,6 +2,8 @@
 name = "actup_api"
 version = "0.0.1-alpha.3"
 description = "API for upgrading GitHub Actions"
+keywords = ["api", "cicd", "github-actions", "devops", "automation"]
+categories = ["config"]
 authors = { workspace = true }
 edition = { workspace = true }
 homepage = { workspace = true }
