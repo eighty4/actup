@@ -1,0 +1,132 @@
+name: Release
+run-name: ${{ contains(fromJSON('["alpha", "beta", "rc"]'), inputs.semver-bump) && 'Prer' || 'R'}}eleasing ${{ inputs.semver-bump }}${{ inputs.dry-run && (inputs.dry-run-clean && ' (dry run)' || ' (zombie dry run)') || '' }}${{ inputs.latest && ' (latest)' || '' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      semver-bump:
+        description: Semver bump release type
+        required: true
+        type: choice
+        default: alpha
+        options:
+          - major
+          - minor
+          - patch
+          - release
+          - rc
+          - beta
+          - alpha
+      dry-run:
+        description: Perform release dry run
+        required: true
+        type: boolean
+        default: true
+      dry-run-clean:
+        description: If release is a dry run, remove GitHub Release & git tag after dry run
+        required: true
+        type: boolean
+        default: true
+      latest:
+        description: Promote to latest release
+        required: true
+        type: boolean
+        default: false
+
+concurrency: release
+
+env:
+  NODE_V: 26
+  RUST_V: 1.98.1
+
+jobs:
+
+  check-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_V }}
+      - name: check changelog
+        if: inputs.semver-bump != 'alpha'
+        run: |
+            npm i -g @eighty4/changelog
+            changelog check --changelog-file actup/CHANGELOG.md
+      - name: check latest
+        if: inputs.latest && contains(fromJSON('["alpha", "beta", "rc"]'), inputs.semver-bump)
+        run: exit 1
+
+  verified:
+    needs: [ check-build ]
+    uses: ./.github/workflows/ci_verify.yml
+
+  verify-gh-release:
+    needs: [ verified ]
+    permissions:
+      contents: write
+    secrets: inherit
+    uses: ./.github/workflows/gh_release.yml
+    with:
+      dry-run: true
+      dry-run-verify: true
+      latest: ${{ inputs.latest }}
+      prerelease: ${{ contains(fromJSON('["alpha", "beta", "rc"]'), inputs.semver-bump) }}
+      tag: v0.0.0
+      version: 0.0.0
+
+  publish-cargo-crate:
+    needs: [ verified, verify-gh-release, check-build ]
+    runs-on: ubuntu-latest
+    environment:
+      name: release
+      deployment: false
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup install $RUST_V --profile minimal
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: install binstall
+        run: curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
+      - name: install cargo-release
+        run: cargo binstall --no-confirm cargo-release
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        id: auth
+      - name: git user config
+        run: |
+          git config --global user.name "Adam McKee"
+          git config --global user.email "adam.be.g84d@gmail.com"
+      - name: cargo release
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+          SEMVER_BUMP: ${{ github.event.inputs.semver-bump }}
+          TO_RUN_OR_NOT_TO_RUN: ${{ !inputs.dry-run && ' -x' || '' }}
+        run: cargo release --no-confirm$TO_RUN_OR_NOT_TO_RUN $SEMVER_BUMP
+      - id: semver-bump-dry-run
+        if: ${{ inputs.dry-run }}
+        run: cargo release version --no-confirm --execute ${{ inputs.semver-bump }}
+      - id: semver
+        run: |
+          VERSION=$(awk -F ' = ' '$1 ~ /version/ { gsub(/[\"]/, "", $2); printf("%s",$2) }' actup/Cargo.toml)
+          test -n "$VERSION"
+          echo "tag_name=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+    outputs:
+      tag_name: ${{ steps.semver.outputs.tag_name }}
+      version: ${{ steps.semver.outputs.version }}
+
+  create-gh-release:
+    needs: publish-cargo-crate
+    permissions:
+      contents: write
+    secrets: inherit
+    uses: ./.github/workflows/gh_release.yml
+    with:
+      dry-run: ${{ inputs.dry-run }}
+      dry-run-clean: ${{ inputs.dry-run-clean }}
+      latest: ${{ inputs.latest }}
+      prerelease: ${{ contains(fromJSON('["alpha", "beta", "rc"]'), inputs.semver-bump) }}
+      tag: ${{ needs.publish-cargo-crate.outputs.tag_name }}
+      version: ${{ needs.publish-cargo-crate.outputs.version }}
