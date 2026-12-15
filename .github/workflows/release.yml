@@ -114,7 +114,7 @@ jobs:
           echo "cli_tag_name=actup-v$VERSION" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
     outputs:
-      tag_name: ${{ steps.semver.outputs.tag_name }}
+      cli_tag_name: ${{ steps.semver.outputs.cli_tag_name }}
       version: ${{ steps.semver.outputs.version }}
 
   create-gh-release:
