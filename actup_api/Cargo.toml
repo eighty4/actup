@@ -1,6 +1,6 @@
 [package]
 name = "actup_api"
-version = "0.0.1-alpha.2"
+version = "0.0.1-alpha.3"
 description = "API for upgrading GitHub Actions"
 authors = { workspace = true }
 edition = { workspace = true }

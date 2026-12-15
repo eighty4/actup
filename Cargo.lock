@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "actup"
-version = "0.0.1-alpha.2"
+version = "0.0.1-alpha.3"
 dependencies = [
  "actup_api",
  "ureq",
@@ -12,7 +12,7 @@ dependencies = [
 
 [[package]]
 name = "actup_api"
-version = "0.0.1-alpha.2"
+version = "0.0.1-alpha.3"
 dependencies = [
  "http",
  "serde",

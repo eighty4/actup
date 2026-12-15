@@ -1,6 +1,6 @@
 [package]
 name = "actup"
-version = "0.0.1-alpha.2"
+version = "0.0.1-alpha.3"
 description = "CLI for upgrading GitHub Actions"
 authors = { workspace = true }
 edition = { workspace = true }
@@ -9,5 +9,5 @@ license = { workspace = true }
 repository = { workspace = true }
 
 [dependencies]
-actup_api = { path = "../actup_api", version = "0.0.1-alpha.2" }
+actup_api = { path = "../actup_api", version = "0.0.1-alpha.3" }
 ureq = { workspace = true }
